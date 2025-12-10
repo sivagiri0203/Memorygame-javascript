@@ -1,0 +1,95 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-image: linear-gradient(to right, #74ebd5, #acb6e5);
+}
+
+header {
+    margin:50px 20px;
+    font-size:30px ;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+h1 {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 30px;
+    color: #333;
+}
+
+button {
+    font-family: 'Gill Sans';
+    padding: 10px 15px;
+    font-size: 16px;
+    background: #007bff;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+button:hover {
+    background: #0067d1;
+}
+
+.game-container {
+    display: grid;
+    grid-template-columns: repeat(4, 80px);
+    gap: 20px;
+    justify-content: center;
+}
+
+.card {
+    width: 80px;
+    height: 80px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    cursor: pointer;
+
+    
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+
+.card::before {
+    content: "❓"; 
+    position: absolute;
+    backface-visibility: hidden;
+}
+
+.card.flipped::before {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .game-container {
+        grid-template-columns: repeat(4, 65px);
+    }
+    .card {
+        width: 65px;
+        height: 65px;
+        font-size: 30px;
+    }
+}
